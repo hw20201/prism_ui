@@ -2719,10 +2719,18 @@ class _PopupMenuState extends State<PopupMenu>
                 ignoring: receding,
                 child: Surface.transparent(
                   child: Padding(
-                    padding: const EdgeInsets.all(_cardInset),
+                    padding: const EdgeInsets.symmetric(horizontal: _cardInset),
                     child: _buildsLazily(level)
-                        ? _buildLazyContent(context, level)
+                        ? Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: _cardInset,
+                            ),
+                            child: _buildLazyContent(context, level),
+                          )
                         : SingleChildScrollView(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: _cardInset,
+                            ),
                             physics: const ClampingScrollPhysics(),
                             child: IntrinsicWidth(
                               child: _buildContent(
